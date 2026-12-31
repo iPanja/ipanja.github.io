@@ -8,6 +8,12 @@ function responsiveNav() {
   menuToggle.textContent = isExpanded ? "×" : "☰";
 }
 
+document.querySelectorAll('#nav a[href^="#"]').forEach(link => {
+  link.addEventListener("click", () => {
+    if (link.closest(".responsive")) responsiveNav();
+  });
+});
+
 const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
 const currentTheme = localStorage.getItem("theme");
 

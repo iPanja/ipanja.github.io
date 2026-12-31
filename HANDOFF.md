@@ -1,33 +1,31 @@
 # Site handoff
 
-## Start here — winter railway iteration
+## Homepage
 
-Open [studies/railway.html](studies/railway.html) directly in a browser. This is Fletcher’s preferred iteration and the place to continue design work. The root homepage and projects page are unchanged. [studies/index.html](studies/index.html) contains three earlier comparison layouts kept for reference. Both study pages have `noindex`, but they will still be accessible by URL if published.
+Edit [index.html](index.html) directly. The earlier design studies are available in Git history.
 
 Keep the existing résumé sheet and lead with professional experience. Use concrete examples to show technical range. Fletcher prefers a simple name and title, with the playful visuals confined to the banner and selected projects. Avoid marketing introductions, technology inventories in the home lab description and emulator test scores as headlines.
 
-- `studies/railway.js` draws the career train and station signs. The shared theme switch selects snowy industrial ruins by day and an eclipsed citadel by night. Keep the LO49 marker, pause control and reduced-motion behavior. Update the `stops` array separately when roles change.
-- `studies/extras.css` and `studies/extras.js` provide the study styles and interactions. The eight hardware descriptions are in `railway.html`. The snow owl is the only editable tile. The statement about building without AI applies to Fletcher’s Rust emulator and debugger. Link to the [whole project](https://github.com/iPanja/gameboy-rust) and debugger screenshots.
+- `js/railway.js` draws the career train and station signs. The shared theme switch selects snowy industrial ruins by day and an eclipsed citadel by night. Keep the LO49 marker, pause control and reduced-motion behavior. Update the `stops` array separately when roles change.
+- `js/emulator.js` controls the hardware explorer and tile editor. The eight hardware descriptions are in `index.html`. The snow owl is the only editable tile. The statement about building without AI applies to Fletcher’s Rust emulator and debugger. Link to the [whole project](https://github.com/iPanja/gameboy-rust) and debugger screenshots.
 - The home lab connects the self-hosted library to reading Spanish on a Kindle, making Anki cards and backing up decks with Borg. LE Tryouts follows it, with five older projects in a collapsed list.
 - The professional YAML remediation tool is private to Capital One. The local `goyaml-modifier` repository is a separate project.
 
 The optional section shortcuts were removed to keep the sheet uncluttered. Their last working version is in Git at `eaaa106`. Hover or focus the banner controls to reveal Stations (always visible on touch devices). Selecting a stop pauses the train at its sign. Play resumes from that point.
 
-The Railway study uses spacing between roles and fine rules beside section headings. Keep each featured project readable with its details closed. The three small illustrations are local SVGs in `studies/`. The emulator hardware and owl editor share one disclosure, and the home lab setup has its own. The study’s experience and skills copy is condensed independently of the root résumé.
+The homepage uses spacing between roles and fine rules beside section headings. Keep each featured project readable with its details closed. The three small illustrations are local SVGs in `images/`. The emulator hardware and owl editor share one disclosure, and the home lab setup has its own.
 
-### Verification and eventual rollout
+### Verification
 
 No build or package installation is required. Check desktop and narrow mobile widths, including 320px. Toggle the theme, reload to verify persistence, pause and resume the train, and check that reduced motion starts paused. Try each hardware button, flip a bit, edit a pixel and reset the owl. Expand the project archive and check mobile navigation and horizontal overflow.
-
-If promoting this study to the homepage, update its relative CSS, JavaScript, résumé and Home links, remove the study’s `noindex` directive and check the Projects destination. The study links to an inline section while the root site uses `projects.html`. Reconcile any intervening résumé edits before replacing the root page.
 
 ## Root site structure
 
 This repository is a lightweight static personal website for Fletcher Henneman. It has no build system or JavaScript framework.
 
 - `index.html` is the resume-style home page.
-- `projects.html` lists featured projects.
-- `css/main.css` contains shared responsive styling, including light and dark palettes.
+- Projects links to `#projects` on the homepage. Five older projects are under Earlier projects.
+- `css/main.css` contains all responsive styling, including light and dark palettes.
 - `js/script.js` controls the mobile navigation and remembers the theme choice in `localStorage`.
 - `Resume.pdf` is a separate resume document; its content can drift from the HTML pages.
 
@@ -43,19 +41,19 @@ The nav toggle is `responsiveNav()` in `js/script.js`; its `responsive` class co
 
 ## Content maintenance
 
-Resume and project content is maintained directly in HTML and is duplicated in places. The primary Experience and Education entries on the home page reflect `/home/fletcher/Documents/Resumes/FH_USA_Resume.tex`. The Skills section extends that resume with additional frameworks and confirmed Linux, Docker networking, DevContainer, and homelab experience. Earlier Cerberus Capital Management and MT Soccer Club experience is kept in a native collapsed disclosure below the current resume entries. The old Achievements section was removed; only add recognition again if it becomes current and relevant. Project entries are repeated between the home and projects pages, so keep those copies aligned when editing them.
+Resume and project content is maintained in `index.html`. The primary Experience and Education entries on the home page reflect `/home/fletcher/Documents/Resumes/FH_USA_Resume.tex`. The Skills section extends that resume with additional frameworks and confirmed Linux, Docker networking, DevContainer, and homelab experience. Earlier Cerberus Capital Management and MT Soccer Club experience is kept in a native collapsed disclosure below the current resume entries. The old Achievements section was removed; only add recognition again if it becomes current and relevant.
 
 The repository's `Resume.pdf` has been replaced with `/home/fletcher/Documents/Resumes/FH_USA_Resume.pdf`. The PDF's header still uses old comcast email, while the website uses `contact@lo49.dev`.
 
-## Project image sizing and caching
+## Images and licensing
 
-Project thumbnails render at 76 × 76 px in `css/main.css`. The six referenced images larger than 152 × 152 have been downscaled in place with ImageMagick, preserving their formats; `Soccerball.png` remains 64 × 64 because it is already smaller than the 2× display target. The seven distinct project thumbnails now total about 41 KB, down from about 962 KB. If replacing an image, keep the 152 × 152 target for retina clarity and rerun `convert`; avoid upscaling smaller source images.
+The project illustrations live in `images/`. Keep `images/octicons-LICENSE.txt` for the inline GitHub mark in `index.html`.
 
 GitHub Pages does not expose a repository setting for custom `Cache-Control` headers. A Cloudflare Cache Rule can set Edge TTL and Browser TTL for `/images/` if `lo49.dev` is proxied through Cloudflare. DNS proxy status has not been checked. Prefer versioned filenames when setting long browser TTLs so visitors can get updated images after replacements.
 
 ## Suggested follow-up
 
-- **Check LE Tryouts DNS.** The apex and www hosts failed to resolve during review. The Railway study omits the links until service returns. The root pages still link to the domain.
+- **Check LE Tryouts DNS.** The apex and www hosts failed to resolve during review. The homepage omits the link until service returns.
 
 - **Align contact details if desired.** The updated PDF has old comcast email; the website uses `contact@lo49.dev`.
 - **Check image caching at Cloudflare.** Confirm whether `lo49.dev` uses the Cloudflare proxy, then consider an image-only Cache Rule and verify the response headers before setting a long browser TTL.
