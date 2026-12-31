@@ -18,7 +18,7 @@
 .experience header span {display: inline-block}
 .experience header span::before {content: "— "}
 .experiences > div:not(:last-of-type) {margin-bottom: 40px}
-.experience-position + .experience-position {margin-top: 28px; padding-top: 0; border: 0}
+.experience-position + .experience-position {margin-top: 24px; padding-top: 22px}
 .experience li {margin: 8px 0; line-height: 1.6}
 .experience-position-heading span {flex-shrink: 0}
 .earlier-experience, #archive {margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line)}
