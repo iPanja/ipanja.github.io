@@ -32,6 +32,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+#contact-info .github-mark {stroke: none; fill: currentColor}
 .experience header > h3, .lab-row h3 {font-size: 19px; line-height: 1.4; margin: 0}
 .experience header span {display: inline-block}
 .experience header span::before {content: "— "}
