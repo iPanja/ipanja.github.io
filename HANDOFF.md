@@ -55,6 +55,8 @@ GitHub Pages does not expose a repository setting for custom `Cache-Control` hea
 
 ## Suggested follow-up
 
+- **Check LE Tryouts DNS.** The apex and www hosts failed to resolve during review. The Railway study omits the links until service returns. The root pages still link to the domain.
+
 - **Align contact details if desired.** The updated PDF has old comcast email; the website uses `contact@lo49.dev`.
 - **Check image caching at Cloudflare.** Confirm whether `lo49.dev` uses the Cloudflare proxy, then consider an image-only Cache Rule and verify the response headers before setting a long browser TTL.
 
