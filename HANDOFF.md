@@ -1,6 +1,23 @@
 # Site handoff
 
-## Purpose and structure
+## Start here — winter railway iteration
+
+Open [studies/railway.html](studies/railway.html) directly in a browser. This is Fletcher’s preferred iteration and the place to continue design work. The root homepage and projects page are unchanged. [studies/index.html](studies/index.html) contains three earlier comparison layouts kept for reference. Both study pages have `noindex`, but they will still be accessible by URL if published.
+
+Keep the existing résumé sheet and lead with professional experience. Use concrete examples to show technical range. Fletcher prefers a simple name and title, with the playful visuals confined to the banner and selected projects. Avoid marketing introductions, technology inventories in the home lab description and emulator test scores as headlines.
+
+- `studies/railway.js` draws the career train and station signs. The shared theme switch selects snowy industrial ruins by day and an eclipsed citadel by night. Keep the LO49 marker, pause control and reduced-motion behavior. Update the `stops` array separately when roles change.
+- `studies/extras.css` and `studies/extras.js` provide the study styles and interactions. The eight hardware descriptions are in `railway.html`. The snow owl is the only editable tile. The statement about building without AI applies to Fletcher’s Rust emulator and debugger. Link to the [whole project](https://github.com/iPanja/gameboy-rust) and debugger screenshots.
+- The home lab connects the self-hosted library to reading Spanish on a Kindle, making Anki cards and backing up decks with Borg. LE Tryouts follows it, with five older projects in a collapsed list.
+- The professional YAML remediation tool is private to Capital One. The local `goyaml-modifier` repository is a separate project.
+
+### Verification and eventual rollout
+
+No build or package installation is required. Check desktop and narrow mobile widths, including 320px. Toggle the theme, reload to verify persistence, pause and resume the train, and check that reduced motion starts paused. Try each hardware button, flip a bit, edit a pixel and reset the owl. Expand the project archive and check mobile navigation and horizontal overflow.
+
+If promoting this study to the homepage, update its relative CSS, JavaScript, résumé and Home links, remove the study’s `noindex` directive and check the Projects destination. The study links to an inline section while the root site uses `projects.html`. Reconcile any intervening résumé edits before replacing the root page.
+
+## Root site structure
 
 This repository is a lightweight static personal website for Fletcher Henneman. It has no build system or JavaScript framework.
 
@@ -35,7 +52,6 @@ GitHub Pages does not expose a repository setting for custom `Cache-Control` hea
 ## Suggested follow-up
 
 - **Align contact details if desired.** The updated PDF has old comcast email; the website uses `contact@lo49.dev`.
-- **Review the project list for relevance.** It includes older work not present in the newest resume. Keep the broader portfolio if those projects still represent work Fletcher wants to feature; otherwise prioritize a short set of current, technically representative projects.
 - **Check image caching at Cloudflare.** Confirm whether `lo49.dev` uses the Cloudflare proxy, then consider an image-only Cache Rule and verify the response headers before setting a long browser TTL.
 
 Prefer concise role and accomplishment descriptions over a company-logo strip. Logos use space without explaining Fletcher's contribution, while the text treatment fits the lightweight resume layout.
