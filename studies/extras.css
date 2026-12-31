@@ -159,12 +159,13 @@
   .board button:nth-of-type(even)::after {left: auto; right: 100%}
 }
 
-/* Touch screens get a single row that scrolls away with the banner. */
+/* Touch screens get a single row at the top of the sheet. */
 .section-nav {display: none}
 @media screen {
   .section-nav {
     display: flex;
-    justify-content: space-evenly;
+    justify-content: space-between;
+    margin: -12px 0 24px;
     border-bottom: 1px solid var(--line);
   }
   .section-nav a {
@@ -184,11 +185,14 @@
 /* The bars change size inside fixed targets so the pointer never moves a link. */
 @media screen and (width > 600px) and (hover: hover) and (pointer: fine) {
   .section-nav {
-    position: fixed;
+    /* Center the five targets in the sheet padding without displacing the résumé. */
+    --rail-height: 150px;
+    position: sticky;
     z-index: 1;
-    top: 50%;
-    left: clamp(0px, (100vw - 920px) / 4 - 18px, 40px);
-    transform: translateY(-50%);
+    top: calc(50vh - var(--rail-height) / 2);
+    width: 36px;
+    height: var(--rail-height);
+    margin: 0 0 calc(-1 * var(--rail-height)) calc(-1 * min(3.5vw, 38px) - 18px);
     flex-direction: column;
     border: 0;
   }
@@ -196,7 +200,8 @@
     position: relative;
     display: flex;
     width: 36px;
-    min-height: 30px;
+    flex: 1;
+    min-height: 0;
     padding-left: 8px;
   }
   .section-nav a::before {
@@ -239,4 +244,8 @@
     pointer-events: auto;
     transform: translateX(0);
   }
+}
+/* Open labels away from the text when the outer margin can fit them. */
+@media screen and (min-width: 1120px) and (hover: hover) and (pointer: fine) {
+  .section-nav span {left: auto; right: 100%; transform: translateX(5px)}
 }
