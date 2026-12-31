@@ -159,67 +159,12 @@
   .board button:nth-of-type(even)::after {left: auto; right: 100%}
 }
 
-/* Use the sheet margin for shortcuts while there is room beside the text. */
+/* Touch screens get a single row that scrolls away with the banner. */
 .section-nav {display: none}
-@media screen and (width > 600px) {
+@media screen {
   .section-nav {
-    position: fixed;
-    z-index: 1;
-    top: 50%;
-    left: clamp(0px, (100vw - 920px) / 4 - 24px, 60px);
-    transform: translateY(-50%);
-    display: grid;
-    justify-items: start;
-  }
-  .section-nav:is(:hover, :focus-within) {
-    border-radius: 6px;
-    background: var(--surface);
-    box-shadow: var(--shadow);
-  }
-  .section-nav:is(:hover, :focus-within) a {width: 150px}
-  .section-nav a {
-    display: flex;
-    align-items: center;
-    width: 48px;
-    height: 40px;
-    padding-left: 10px;
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .section-nav a::before {
-    content: "";
-    width: 16px;
-    height: 2px;
-    background: currentColor;
-    opacity: .75;
-  }
-  .section-nav a:is([aria-current], :hover, :focus-visible) {color: var(--blue)}
-  .section-nav a:is([aria-current], :hover, :focus-visible)::before {
-    width: 28px;
-    height: 3px;
-    opacity: 1;
-  }
-  .section-nav span {
-    position: absolute;
-    left: 48px;
-    padding: 4px 10px;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .section-nav:is(:hover, :focus-within) span {opacity: 1; pointer-events: auto}
-}
-
-@media screen and (max-width: 600px) {
-  .section-nav {
-    position: sticky;
-    top: 0;
-    z-index: 1;
     display: flex;
     justify-content: space-evenly;
-    background: var(--page);
     border-bottom: 1px solid var(--line);
   }
   .section-nav a {
@@ -232,11 +177,66 @@
     font-weight: 700;
     text-decoration: none;
   }
-  .section-nav a[aria-current] {
-    color: var(--blue);
-    box-shadow: inset 0 -2px var(--blue);
+  .section-nav a:is(:hover, :focus-visible) {color: var(--blue)}
+  .section-nav a:first-child {display: none}
+}
+
+/* The bars change size inside fixed targets so the pointer never moves a link. */
+@media screen and (width > 600px) and (hover: hover) and (pointer: fine) {
+  .section-nav {
+    position: fixed;
+    z-index: 1;
+    top: 50%;
+    left: clamp(0px, (100vw - 920px) / 4 - 18px, 40px);
+    transform: translateY(-50%);
+    flex-direction: column;
+    border: 0;
   }
-  .section-nav a:first-child span {display: none}
-  .section-nav a:first-child::before {content: "↑"; font-size: 18px}
-  .resume section[id] {scroll-margin-top: 64px}
+  .section-nav a, .section-nav a:first-child {
+    position: relative;
+    display: flex;
+    width: 36px;
+    min-height: 30px;
+    padding-left: 8px;
+  }
+  .section-nav a::before {
+    content: "";
+    width: 20px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: .45;
+    transform: scaleX(.5);
+    transform-origin: left;
+    transition: transform 160ms ease-out, opacity 140ms ease, background-color 140ms ease;
+  }
+  .section-nav a[aria-current]::before {
+    background: var(--blue);
+    opacity: .9;
+    transform: scaleX(.8);
+  }
+  .section-nav a:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  .section-nav span {
+    position: absolute;
+    left: 100%;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    box-shadow: 0 2px 8px #142d4b1a;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-5px);
+    transition: opacity 100ms ease, transform 150ms ease-out;
+  }
+  .section-nav a:hover span,
+  .section-nav:not(:hover) a:focus-visible span {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
 }
