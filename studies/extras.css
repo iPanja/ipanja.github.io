@@ -1,6 +1,26 @@
 .railway{position:relative;overflow:hidden}
 #rail{width:100%;height:152px;display:block;image-rendering:pixelated}
-#motion{position:absolute;right:10px;top:10px;width:34px;height:34px;background:#172c42dd;color:white;border:1px solid #fff8;border-radius:50%;cursor:pointer}
+#motion, .station-picker {
+  position: absolute;
+  top: 4px;
+  height: 34px;
+  background: #172c42ed;
+  color: white;
+  color-scheme: dark;
+  border: 1px solid #fff8;
+  border-radius: 18px;
+  cursor: pointer;
+}
+#motion {right: 8px; width: 34px}
+.station-picker {right: 48px; display: grid; place-items: center; width: 90px; font: 700 13px Roboto, sans-serif}
+#stations {position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer}
+.station-picker:focus-within {outline: 2px solid white; box-shadow: 0 0 0 4px #172c42}
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .railway:not(:hover, :focus-within) .station-picker {opacity: 0}
+}
+@media (max-width: 600px) {
+  .station-picker, #motion {top: 1px; height: 32px}
+}
 /* Keep the sheet and palette shared with the main résumé. */
 .div-space > section:not(:last-child) {margin-bottom: clamp(44px, 6vw, 68px)}
 .resume h2 {

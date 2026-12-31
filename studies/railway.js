@@ -12,6 +12,25 @@
     ['2024', 'Capital One', 'Associate'],
     ['2026', 'Capital One', 'Senior engineer']
   ];
+  const stations = document.querySelector('#stations');
+  const spacing = 240, speed = 16, signCenter = 107;
+  const trainX = () => Math.min(115, Math.floor(canvas.width * .16));
+  stops.forEach(([year, place, role], index) => {
+    stations.add(new Option(year + ' · ' + place + ' · ' + role, index));
+  });
+
+  // Align the chosen sign with the railcar, keeping both edges visible on phones.
+  function positionStation() {
+    const center = Math.max(60, trainX() + 23);
+    const offset = Number(stations.value) * spacing + signCenter - center;
+    t = (offset < 0 ? offset + stops.length * spacing : offset) / speed;
+  }
+  stations.onchange = () => {
+    playing = false;
+    positionStation();
+    sync();
+  };
+
   let t = 0, frame, last, playing = !reduced.matches, visible = true;
   const rect = (x,y,w,h,c) => { ctx.fillStyle=c; ctx.fillRect(x,y,w,h); };
   const repeat = (distance, speed, draw) => {
@@ -116,7 +135,7 @@
     snow(9,4,'#ffffffa6');
     rect(0,54,w,13,dark?'#687899':'#c4dae8');
     rect(0,54,w,2,frost);
-    repeat(240,16,(x,i)=>{
+    repeat(spacing,speed,(x,i)=>{
       for(const [dx,h] of [[7,23],[19,33],[29,16],[181,22],[193,16],[230,27]]){
         const a=x+dx;
         rect(a,53,2,8,ink);
@@ -131,8 +150,8 @@
       rect(x+51,21,113,27,ink);rect(x+53,23,109,23,light);
       rect(x+53,23,109,11,ink);
       rect(x+50,20,115,2,frost);rect(x+54,19,24,1,frost);rect(x+139,19,19,1,frost);
-      lettering(year+' - '+place,x+107,26,light);
-      lettering(role,x+107,37,ink);
+      lettering(year+' - '+place,x+signCenter,26,light);
+      lettering(role,x+signCenter,37,ink);
       rect(x+205,40,2,21,ink);rect(x+203,37,6,8,ink);
       rect(x+204,38,4,5,glow);rect(x+202,36,8,1,frost);
       rect(x+199,34,14,12,'#ffb45529');
@@ -144,7 +163,7 @@
     rect(0,65,w,15,ink);rect(0,66,w,1,frost);
     repeat(9,16,x=>rect(x,68,5,2,'#6f6064'));
     // A little electric railcar with a pantograph and a lit cab.
-    const a=Math.min(115,Math.floor(w*.16));
+    const a=trainX();
     for(let j=0;j<4;j++){
       rect(a+14+j,51-j,2,1,ink);rect(a+20-j,51-j,2,1,ink);
     }
@@ -171,6 +190,7 @@
   }
   function sync(){
     cancelAnimationFrame(frame);
+    if (playing) stations.value = "";
     last=undefined;
     toggle.textContent=playing?'Ⅱ':'▶';
     toggle.setAttribute('aria-label',(playing?'Pause':'Play')+' career train');
@@ -179,6 +199,7 @@
   }
   new ResizeObserver(()=>{
     canvas.width=Math.ceil(canvas.clientWidth/2);
+    if (stations.value) positionStation();
     paint();
   }).observe(canvas);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
