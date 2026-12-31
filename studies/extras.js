@@ -64,27 +64,3 @@
   }
   describe(document.querySelector('.board [aria-pressed="true"]'));
 })();
-
-(() => {
-  const links = [...document.querySelectorAll('.section-nav a')];
-  const sections = links.map(link => document.querySelector(link.hash));
-
-  function markSection() {
-    const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
-    // The last two anchors can share the same scroll position on tall screens.
-    const selected = links.findIndex(link => link.hash === location.hash);
-    const current = atEnd
-      ? (selected >= 0 && sections[selected].getBoundingClientRect().top >= 31
-          ? selected : links.length - 1)
-      : sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * 0.28);
-    links.forEach((link, index) => {
-      if (index === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-
-  window.addEventListener('scroll', markSection, {passive: true});
-  window.addEventListener('hashchange', markSection);
-  window.addEventListener('resize', markSection);
-  new ResizeObserver(markSection).observe(document.querySelector('#main'));
-})();
