@@ -11,6 +11,8 @@ Keep the existing résumé sheet and lead with professional experience. Use conc
 - The home lab connects the self-hosted library to reading Spanish on a Kindle, making Anki cards and backing up decks with Borg. LE Tryouts follows it, with five older projects in a collapsed list.
 - The professional YAML remediation tool is private to Capital One. The local `goyaml-modifier` repository is a separate project.
 
+On wide screens, the left margin bars jump to the top and the four résumé sections. Hover or focus to show the labels. The railway animation is independent. Keep the anchors in `studies/railway.html` aligned with the section IDs.
+
 The Railway study uses spacing between roles and fine rules beside section headings. Keep each featured project readable with its details closed. The three small illustrations are local SVGs in `studies/`. The emulator hardware and owl editor share one disclosure, and the home lab setup has its own. The study’s experience and skills copy is condensed independently of the root résumé.
 
 ### Verification and eventual rollout

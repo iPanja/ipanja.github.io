@@ -40,7 +40,7 @@
 .experience li {margin: 8px 0; line-height: 1.6}
 .experience-position-heading span {flex-shrink: 0}
 .earlier-experience, #archive {margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line)}
-#projects {scroll-margin-top: 32px}
+.resume section[id] {scroll-margin-top: 32px}
 .lab-row {
   position: relative;
   padding-left: 100px;
@@ -136,4 +136,57 @@
     top: 50%; left: 100%; width: 11px; height: 1px;
   }
   .board button:nth-of-type(even)::after {left: auto; right: 100%}
+}
+
+/* Only float the section shortcuts when the sheet has a wide enough gutter. */
+.section-nav {display: none}
+@media screen and (min-width: 1056px) {
+  .section-nav {
+    position: fixed;
+    z-index: 1;
+    top: 50%;
+    left: clamp(8px, (100vw - 920px) / 4 - 24px, 60px);
+    transform: translateY(-50%);
+    display: grid;
+    justify-items: start;
+  }
+  .section-nav:is(:hover, :focus-within) {
+    border-radius: 6px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .section-nav:is(:hover, :focus-within) a {width: 150px}
+  .section-nav a {
+    display: flex;
+    align-items: center;
+    width: 48px;
+    height: 40px;
+    padding-left: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .section-nav a::before {
+    content: "";
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    opacity: .55;
+  }
+  .section-nav a:is([aria-current], :hover, :focus-visible) {color: var(--blue)}
+  .section-nav a:is([aria-current], :hover, :focus-visible)::before {
+    width: 28px;
+    height: 3px;
+    opacity: 1;
+  }
+  .section-nav span {
+    position: absolute;
+    left: 48px;
+    padding: 4px 10px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .section-nav:is(:hover, :focus-within) span {opacity: 1; pointer-events: auto}
 }
