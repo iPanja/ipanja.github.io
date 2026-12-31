@@ -6,7 +6,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1"/>
 		<title>Fletcher Henneman</title>
 		<link rel="stylesheet" href="../css/main.css"/>
-	<meta name="robots" content="noindex">
+		<meta name="robots" content="noindex">
 		<link rel="stylesheet" href="extras.css">
 	</head>
 	<body data-theme="">
@@ -39,29 +39,27 @@
 		<canvas id="rail" width="800" height="80" aria-hidden="true"></canvas>
 		<button id="motion" aria-label="Pause career train">Ⅱ</button>
 	</div>
-	<section id="main" class="wrapper resume">
+	<main id="main" class="wrapper resume">
 		<div class="container div-space">
 			<section id="contact">
 				<header class="major name">
 					<h1>FLETCHER HENNEMAN</h1>
 				</header>
-				<p>Senior Software Engineer <b>@ Capital One</b></p>
+				<p>Senior Software Engineer at Capital One</p>
 				<div id="contact-info">
-					<div><a class="contact-link" href="https://github.com/iPanja/">GitHub</a></div>
-					<div><span class="separator">|</span></div>
-					<div><a class="contact-link" href="../Resume.pdf">Resume</a></div>
-					<div><span class="separator">|</span></div>
-					<div><a class="contact-link" href="mailto:contact@lo49.dev">contact@lo49.dev</a></div>
+					<a class="contact-link" href="https://github.com/iPanja/">GitHub</a>
+					<a class="contact-link" href="../Resume.pdf">Resume</a>
+					<a class="contact-link" href="mailto:contact@lo49.dev">contact@lo49.dev</a>
 				</div>
 
 			</section>
 
 			<section id="experience" class="experiences">
-				<h3>EXPERIENCE</h3>
+				<h2>EXPERIENCE</h2>
 				<div class="experience">
 					<header>
 						<h3>Capital One</h3>
-						<span>— Richmond, VA</span>
+						<span>Richmond, VA</span>
 					</header>
 					<div class="experience-position">
 						<div class="experience-position-heading">
@@ -69,11 +67,11 @@
 							<span>Jan. 2026 – Present</span>
 						</div>
 						<ul>
-							<li>Owned UI and enterprise authentication for an AI auto-remediation platform; integrated React, TanStack, OAuth 2.0, and Claude workflows supporting 100+ automated pull requests.</li>
-							<li>Built a micro-frontend central portal and BFF that standardize OAuth, user data, deployment, and scaling for web components across three delivery teams.</li>
-							<li>Deployed React UIs and Go/TypeScript APIs for 8 production services used by 30+ engineers, with regional failover, ADRs, and reusable CI/CD patterns.</li>
-							<li>Authored 10 OPA policies intercepting 1,000+ noncompliant builds; improved pipeline speed through caching, test parallelization, and DynamoDB filtering.</li>
-							<li>Built a Caddy routing configuration that simplifies DevContainer setup and supports internal web components and assets across three teams.</li>
+							<li>Owned the UI and enterprise authentication for an AI remediation platform. Integrated Claude workflows supporting 100+ automated pull requests.</li>
+							<li>Built a shared portal and backend for three teams, standardizing OAuth, user data and deployment for web components.</li>
+							<li>Deployed React interfaces and Go and TypeScript APIs for eight services used by 30+ engineers, with regional failover.</li>
+							<li>Wrote 10 OPA policies that blocked 1,000+ noncompliant builds. Sped up pipelines with caching, parallel tests and DynamoDB filtering.</li>
+							<li>Simplified local setup for three teams with Caddy routes for web components and assets in DevContainers.</li>
 						</ul>
 					</div>
 					<div class="experience-position">
@@ -82,9 +80,9 @@
 							<span>Aug. 2024 – Dec. 2025</span>
 						</div>
 						<ul>
-							<li>Built Go-based tooling to automatically detect and remediate YAML configuration issues across enterprise repositories, contributing 1,000+ automated pull requests and saving engineers manual effort.</li>
-							<li>Designed and implemented a Go framework to parse and clean git diffs, removing noisy changes such as whitespace and reordering to reduce code review time for development teams.</li>
-							<li>Implemented proactive shift-left policies for AWS resource compliance, preventing misconfigured cloud infrastructure from reaching production and aligning with SRE best practices.</li>
+							<li>Built a Go tool that fixed YAML configuration issues across enterprise repositories and opened 1,000+ pull requests.</li>
+							<li>Wrote a Go framework that filtered whitespace and reordering changes out of Git diffs to simplify review.</li>
+							<li>Added compliance checks that caught misconfigured AWS resources before deployment.</li>
 						</ul>
 					</div>
 					<div class="experience-position">
@@ -93,16 +91,16 @@
 							<span>Jun. 2023 – Aug. 2023</span>
 						</div>
 						<ul>
-							<li>Built a full-stack React and Fastify application that enabled customers to resolve flagged wire transfers.</li>
-							<li>Developed and deployed APIs and AWS resources using DynamoDB, Fargate, and Lambda, reducing manual resolution time by up to 2 days for 250,000+ businesses.</li>
-							<li>Wrote unit, component, and end-to-end tests for React components, Fastify routes, and AWS Lambda functions with Jest and Cypress.</li>
+							<li>Built a React and Fastify app for customers to resolve flagged wire transfers.</li>
+							<li>Deployed APIs on AWS using DynamoDB, Fargate and Lambda, cutting resolution time by up to two days for 250,000+ businesses.</li>
+							<li>Tested React components, Fastify routes and Lambda functions with Jest and Cypress.</li>
 						</ul>
 					</div>
 				</div>
 				<div class="experience">
 					<header>
 						<h3>Lockheed Martin</h3>
-						<span>— Valley Forge, PA</span>
+						<span>Valley Forge, PA</span>
 					</header>
 					<div class="experience-position">
 						<div class="experience-position-heading">
@@ -110,8 +108,8 @@
 							<span>May 2022 – Aug. 2022</span>
 						</div>
 						<ul>
-							<li>Automated large-scale IT deployments with Ansible Tower playbooks and created CI/CD pipelines integrating Docker, Harbor, and Nexus.</li>
-							<li>Configured and deployed RHEL virtual machines on enterprise cloud platforms including OpenStack and vSphere/vCenter.</li>
+							<li>Automated IT deployments with Ansible Tower and built CI/CD pipelines with Docker, Harbor and Nexus.</li>
+							<li>Configured and deployed RHEL virtual machines on OpenStack and vSphere/vCenter.</li>
 						</ul>
 					</div>
 				</div>
@@ -120,7 +118,7 @@
 					<div class="experience">
 						<header>
 							<h3>Cerberus Capital Management</h3>
-							<span>— Remote (NY)</span>
+							<span>Remote (NY)</span>
 						</header>
 						<div class="experience-position">
 							<div class="experience-position-heading">
@@ -151,24 +149,26 @@
 				</details>
 			</section>
 			<section id="projects">
-				<h3>PERSONAL PROJECTS</h3>
-				<div class="lab-row">
-					<h4>Game Boy emulator · Rust</h4>
-					<p>I built the emulator and debugger in Rust without AI assistance. The debugger lets me step through CPU instructions, set breakpoints and inspect video memory.</p>
-					<div class="board" role="group" aria-label="Emulated Game Boy hardware. Select a component for details.">
-						<button aria-pressed="false" data-info="The CPU fetches instructions from memory, updates registers and counts the cycles each instruction takes. Those cycles also advance the timer and graphics hardware.">CPU</button>
-						<button aria-pressed="false" data-info="The memory bus routes reads and writes by address. Work RAM stores game data, while a separate high RAM region occupies the top of the address space.">Memory</button>
-						<button aria-pressed="false" data-info="The cartridge can hold more data than the CPU can address at once. I implemented bank switching for MBC1 and MBC3 cartridges, alongside games that need no bank switching.">Cartridge</button>
-						<button aria-pressed="true" data-info="The pixel processing unit reads tiles from video memory and draws a scanline at a time. The editor below shows how it decodes a single row of a tile.">PPU</button>
-						<span>Memory bus</span>
-						<button aria-pressed="false" data-info="A game reads the directional pad and action buttons through the same address, 0xFF00. The joypad register selects which group of buttons to read.">Joypad</button>
-						<button aria-pressed="false" data-info="The timer advances with CPU cycles. When its counter overflows, it reloads a value set by the game and requests an interrupt.">Timer</button>
-						<button aria-pressed="false" data-info="When the timer, display or joypad requests attention, the CPU checks which interrupts are enabled before jumping to the corresponding handler.">Interrupts</button>
-						<button aria-pressed="false" data-info="A write to 0xFF46 starts a direct memory access transfer. It copies 160 bytes of sprite data into the memory the graphics hardware uses to position objects.">Sprite DMA</button>
-					</div>
-					<p id="component" aria-live="polite"></p>
-					<details open>
-						<summary>How two bytes become eight pixels</summary>
+				<h2>PERSONAL PROJECTS</h2>
+				<article class="lab-row">
+					<img src="console.svg" alt="" width="72" height="64">
+					<h3>Game Boy emulator</h3>
+					<p>I built the emulator and debugger in Rust without AI assistance. I can step through CPU instructions, set breakpoints and inspect video memory as a game runs.</p>
+					<p class="project-links"><a href="https://github.com/iPanja/gameboy-rust">GitHub ↗</a> <a href="https://github.com/iPanja/gameboy-rust#demos">Debugger screenshots ↗</a></p>
+					<details>
+						<summary>Explore the hardware and edit a snow owl tile</summary>
+						<div class="board" role="group" aria-label="Emulated Game Boy hardware. Select a component for details.">
+							<button aria-pressed="false" data-info="The CPU fetches instructions from memory, updates registers and counts the cycles each instruction takes. Those cycles also advance the timer and graphics hardware.">CPU</button>
+							<button aria-pressed="false" data-info="The memory bus routes reads and writes by address. Work RAM stores game data, while a separate high RAM region occupies the top of the address space.">Memory</button>
+							<button aria-pressed="false" data-info="The cartridge can hold more data than the CPU can address at once. I implemented bank switching for MBC1 and MBC3 cartridges, alongside games that need no bank switching.">Cartridge</button>
+							<button aria-pressed="true" data-info="The pixel processing unit reads tiles from video memory and draws a scanline at a time. The editor below shows how it decodes a single row of a tile.">PPU</button>
+							<span>Memory bus</span>
+							<button aria-pressed="false" data-info="A game reads the directional pad and action buttons through the same address, 0xFF00. The joypad register selects which group of buttons to read.">Joypad</button>
+							<button aria-pressed="false" data-info="The timer advances with CPU cycles. When its counter overflows, it reloads a value set by the game and requests an interrupt.">Timer</button>
+							<button aria-pressed="false" data-info="When the timer, display or joypad requests attention, the CPU checks which interrupts are enabled before jumping to the corresponding handler.">Interrupts</button>
+							<button aria-pressed="false" data-info="A write to 0xFF46 starts a direct memory access transfer. It copies 160 bytes of sprite data into the memory the graphics hardware uses to position objects.">Sprite DMA</button>
+						</div>
+						<p id="component" aria-live="polite"></p>
 						<div class="example">
 							<div class="editor">
 								<div id="tile" role="group" aria-label="Editable eight by eight snow owl tile"></div>
@@ -181,18 +181,22 @@
 							<p>Each pixel takes one bit from each byte, giving it four possible shades. Flip a bit to see which pixel changes, or click a pixel to edit its row.</p>
 						</div>
 					</details>
-					<p><a href="https://github.com/iPanja/gameboy-rust">Emulator &amp; debugger on GitHub ↗</a> &nbsp; <a href="https://github.com/iPanja/gameboy-rust#demos">Debugger screenshots ↗</a></p>
-				</div>
-				<div class="lab-row">
-					<h4>Home lab</h4>
-					<p>I use Calibre and BookOrbit for ebooks, Audiobookshelf for audiobooks and Caddy as a reverse proxy. My jailbroken Kindle runs Tailscale so I can connect to my library from KOReader even when I’m away from home.</p>
-					<p>I’m learning Spanish by reading books on my Kindle. I highlight passages, look up unfamiliar words and use those examples to make Anki cards. I back up my decks with Borg.</p>
-					<p><strong>Hardware</strong> &nbsp; 2018 MacBook Pro · Dell OptiPlex running Proxmox · Raspberry Pi 4</p>
-				</div>
-				<div class="lab-row">
-					<h4><a href="https://letryouts.com">LE Tryouts ↗</a></h4>
-					<p>I've maintained MT Soccer Club’s tryout software since 2018. Coaches use it to record thousands of evaluations for more than 300 players each year.</p>
-				</div>
+				</article>
+				<article class="lab-row">
+					<img src="books.svg" alt="" width="72" height="64">
+					<h3>Home lab</h3>
+					<p>I use my home server to learn Spanish. I read books from my library on a Kindle, turn highlighted passages into Anki cards and back up my decks with Borg.</p>
+					<p>When I’m away, my jailbroken Kindle connects to the library over Tailscale so I can browse and download books in KOReader.</p>
+					<details>
+						<summary>Inside the home lab</summary>
+						<p>I run Proxmox on a Dell OptiPlex alongside a 2018 MacBook Pro and a Raspberry Pi 4. Caddy routes requests to Calibre and BookOrbit for ebooks and Audiobookshelf for audiobooks.</p>
+					</details>
+				</article>
+				<article class="lab-row">
+					<img src="pitch.svg" alt="" width="72" height="64">
+					<h3><a href="https://letryouts.com">LE Tryouts ↗</a></h3>
+					<p>I’ve maintained MT Soccer Club’s tryout software since 2018. Coaches use it to record thousands of evaluations for more than 300 players each year.</p>
+				</article>
 				<details id="archive"><summary>Earlier projects</summary>
 					<ul>
 						<li><a href="https://github.com/iPanja/EverwynIdle">Everwyn Idle · Swift, JavaScript</a></li>
@@ -205,38 +209,35 @@
 			</section>
 
 			<section id="education" class="experiences">
-				<h3>EDUCATION</h3>
+				<h2>EDUCATION</h2>
 				<div class="experience">
 					<header>
 						<h3>Pennsylvania State University</h3>
-						<span>— State College, PA</span>
+						<span>State College, PA</span>
 					</header>
 					<div class="experience-position">
 						<div class="experience-position-heading">
-							<h4>Bachelor of Engineering in Computer Science, Minor in Math</h4>
+							<h4>Bachelor of Engineering in Computer Science</h4>
 							<span>Aug. 2020 – May 2024</span>
 						</div>
-						<ul>
-							<li>GPA: <b>3.78</b></li>
-						</ul>
+						<p>Minor in Math · GPA 3.78</p>
 					</div>
 				</div>
 			</section>
 
 			<section id="skills" class="skills-list">
-				<h3>SKILLS</h3>
+				<h2>SKILLS</h2>
 				<div class="skill-rows">
 					<p class="skill-row"><strong>Languages</strong> Go, Python, TypeScript, SQL, C, Rust, Java</p>
-					<p class="skill-row"><strong>Frameworks &amp; Platforms</strong> React, TanStack Query, Node.js, Fastify, Web Components, .NET, Unity, Godot, GTK 3</p>
-					<p class="skill-row"><strong>Cloud &amp; Developer Tools</strong> AWS resource deployment across multiple services, including ECS/Fargate, DynamoDB, and Lambda; OPA, Caddy, Jenkins, GitHub Actions, Jest, Playwright, CI/CD</p>
-					<p class="skill-row"><strong>Developer Infrastructure &amp; Container Networking</strong> Linux systems operations; Docker network design and host/container traffic routing; custom DevContainer configurations, tooling, and Feature development</p>
-					<p class="skill-row"><strong>Architecture &amp; Practices</strong> OAuth 2.0, Micro Frontends, BFF Architecture, software delivery, automated testing</p>
+					<p class="skill-row"><strong>Frameworks &amp; platforms</strong> React, TanStack Query, Node.js, Fastify, Web Components, .NET, Unity, Godot, GTK 3</p>
+					<p class="skill-row"><strong>Cloud &amp; tools</strong> AWS (ECS/Fargate, DynamoDB, Lambda), OPA, Caddy, Jenkins, GitHub Actions, Jest, Playwright, CI/CD</p>
+					<p class="skill-row"><strong>Infrastructure</strong> Linux operations, Docker networking and traffic routing, custom DevContainer configurations, tooling and Features</p>
+					<p class="skill-row"><strong>Architecture &amp; practices</strong> OAuth 2.0, Micro Frontends, BFF Architecture, software delivery, automated testing</p>
 				</div>
 			</section>
 
 		</div>
-	</section>
-	<!-- Footer -->
+	</main>
 	<!-- Scripts -->
 	<script src="../js/script.js"></script>
 	<script src="railway.js"></script>
